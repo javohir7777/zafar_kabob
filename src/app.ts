@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import routerAdmin from "./routerAdmin";
 import router from "./router";
 
 // 1-ENTRANCE
@@ -15,6 +16,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("views engine", "ejs");
 
 // 4-ROUTERS
-app.use("/", router); // Middleware Design pattern
+app.use("/admin", routerAdmin); // EJS
+app.use("/", router); // REACT
 
 export default app;
