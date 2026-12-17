@@ -12,6 +12,7 @@
   "author": "Javokhir Jumayev",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^16.0.0",
     "moment": "^2.29.4"
   },
   "devDependencies": {
