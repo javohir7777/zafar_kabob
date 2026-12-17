@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { T } from "../lib/types/comman";
+import { T } from "../libs/types/comman";
 import MemberService from "../models/Member.service";
 
 const memberService = new MemberService();

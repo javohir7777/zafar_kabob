@@ -1,4 +1,4 @@
-import { T } from "../lib/types/comman";
+import { T } from "../libs/types/comman";
 
 const memberController: T = {};
 
