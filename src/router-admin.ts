@@ -1,6 +1,7 @@
 import express from "express";
 const routerAdmin = express.Router();
 import restaurantController from "./controllers/restaurant.controllers";
+import productController from "./controllers/product.controllers";
 
 /* Restaurant */
 routerAdmin.get("/", restaurantController.goHome);
@@ -15,9 +16,21 @@ routerAdmin.get("/logout", restaurantController.logout);
 routerAdmin.get("/check-me", restaurantController.checkAuthSession);
 
 /* Product */
-routerAdmin.get("/product/all", restaurantController.getAllProduct);
-routerAdmin.get("/product/create", restaurantController.createNewProduct);
-routerAdmin.get("/product/:id", restaurantController.updateChosenProduct);
+routerAdmin.get(
+  "/product/all",
+  restaurantController.verifyRestaurant,
+  productController.getAllProduct,
+);
+routerAdmin.get(
+  "/product/create",
+  restaurantController.verifyRestaurant,
+  productController.createNewProduct,
+);
+routerAdmin.get(
+  "/product/:id",
+  restaurantController.verifyRestaurant,
+  productController.updateChosenProduct,
+);
 
 /* User */
 
