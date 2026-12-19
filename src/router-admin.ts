@@ -15,6 +15,10 @@ routerAdmin.get("/logout", restaurantController.logout);
 routerAdmin.get("/check-me", restaurantController.checkAuthSession);
 
 /* Product */
+routerAdmin.get("/product/all", restaurantController.getAllProduct);
+routerAdmin.get("/product/create", restaurantController.createNewProduct);
+routerAdmin.get("/product/:id", restaurantController.updateChosenProduct);
+
 /* User */
 
 export default routerAdmin;
