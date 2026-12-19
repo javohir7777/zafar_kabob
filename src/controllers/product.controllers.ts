@@ -18,7 +18,7 @@ productController.getAllProduct = async (req: Request, res: Response) => {
     console.log("getAllProduct");
     const data = await productService.getAllProduct();
 
-    res.render("products", { product: data });
+    res.render("products", { products: data });
   } catch (err) {
     console.log("Error, getAllProduct ", err);
     if (err instanceof Errors) res.status(err.code).json(err);
@@ -41,13 +41,13 @@ productController.createNewProduct = async (
 
     await productService.createNewProduct(data);
     res.send(
-      `<script>alert("Sucessfull creation!"); window.location.replace("admin/product/all")</script>`,
+      `<script>alert("Sucessfull creation!"); window.location.replace("/admin/product/all")</script>`,
     );
   } catch (err) {
     const message =
       err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
     res.send(
-      `<script>alert("${message}"); window.location.replace("admin/product/all")</script>`,
+      `<script>alert("${message}"); window.location.replace("/admin/product/all")</script>`,
     );
   }
 };
