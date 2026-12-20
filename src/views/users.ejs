@@ -5,45 +5,89 @@
 <body>
   <div class="users-container">
     <% if(!member) { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/signup">SignUp</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/login">Login</a>
-        </li>
-      </ul>
-    </div>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-md navbar-dark container">
+        <a class="navbar-brand brand" href="/admin">
+          <span class="brand-text">Zafar <em>Kabob</em></span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="toggler-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ml-auto align-items-md-center">
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/login">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn-nav" href="/admin/signup">Signup</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
     <div class="users-frame" style="color: #dddddd">
-      <div class="board" style="font-size: 40px">Please login first!</div>
+      <div class="board notice" style="font-size: 40px">Please login first!</div>
     </div>
 
     <% } else { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you really want to logout?')"
+    <header class="site-header">
+      <nav class="navbar navbar-expand-md navbar-dark container">
+        <a class="navbar-brand brand" href="/admin">
+          <span class="brand-text">Zafar <em>Kabob</em></span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
-      </ul>
-    </div>
+          <span class="toggler-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ml-auto align-items-md-center">
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/product/all">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/admin/user/all">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn-nav" href="/admin/logout" onclick="return confirm('Do you really want to logout?')">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
     <div class="users-frame">
       <div class="board">

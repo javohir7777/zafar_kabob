@@ -1,5 +1,41 @@
 console.log("Signup frontend javascript file");
 
+document.querySelectorAll(".toggle-password").forEach(function (icon) {
+  function toggle() {
+    var wrap = icon.closest(".password-wrap");
+    var input = wrap.querySelector("input");
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    wrap.classList.toggle("is-visible", show);
+    icon.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }
+  icon.addEventListener("click", toggle);
+  icon.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+
+document.querySelectorAll(".toggle-password").forEach(function (icon) {
+  function toggle() {
+    var wrap = icon.closest(".password-wrap");
+    var input = wrap.querySelector("input");
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    wrap.classList.toggle("is-visible", show);
+    icon.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }
+  icon.addEventListener("click", toggle);
+  icon.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+
 $(function () {
   const fileTarget = $(".file-box .upload-hidden");
   let filename;

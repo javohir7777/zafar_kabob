@@ -1,143 +1,235 @@
-   .login-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  animation: gradient 15s ease infinite;
-  -webkit-animation: gradient 15s ease infinite;
-  background-size: 200% 200%;
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+ 
+:root {
+  --bg: #060818;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef0ff;
+  --muted: #9aa3c7;
+  --violet: #8b5cf6;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
 }
-
-.login-container a {
-  text-decoration: none;
-  color: black;
+ 
+* {
+  box-sizing: border-box;
 }
-
-.login-container .login-frame {
-  position: relative;
-  width: 420px;
+ 
+body {
   height: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 16px;
   display: flex;
-  flex-direction: column;
-  border-radius: 10px;
-  background: #ffffff;
-  padding: 25px;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(50rem 34rem at 85% 90%, rgba(139, 92, 246, 0.3), transparent 62%),
+    radial-gradient(40rem 28rem at 8% 0%, rgba(34, 211, 238, 0.14), transparent 62%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
-
-.login-container .login-frame .login-top {
-  position: relative;
+ 
+/* ---------- CARD ---------- */
+.login-container {
   width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
+  max-width: 440px;
+  margin: auto; /* markazlaydi, kontent uzun bo'lsa ham tepasi kesilmaydi */
 }
-
-.login-container .login-top span {
-  font-family: "Poppins";
-  font-style: normal;
+ 
+.login-frame {
+  padding: 2.4rem 2.2rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+ 
+/* ---------- TOP ---------- */
+.login-top span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 8vw, 2.8rem);
   font-weight: 700;
-  font-size: 30px;
-  line-height: 34px;
-}
-
-.login-container .login-top p {
-  margin-top: 15px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-}
-
-.login-container .login-top div {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-}
-
-.login-container .login-frame .login-input-frame {
-  position: relative;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.login-container .login-input-container {
-  position: relative;
-  margin-top: 15px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.login-container .login-input-container label {
-  margin-bottom: 0px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 18px;
-}
-
-.login-container .login-input-container input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 55px;
-  background: #f6f5f5;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-}
-
-.login-container .login-frame .login-btn {
-  position: relative;
-  margin-top: 25px;
-  width: 100%;
-  height: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #33a0ff;
-  border-radius: 10px;
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 800;
-  font-size: 24px;
-  line-height: 33px;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 55%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-
-/* Background animation */
-@-webkit-keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+ 
+.login-top div,
+.login-top p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+ 
+/* inline style="color: #6440fb" ni bosib o'tadi */
+.login-top a {
+  color: #a78bfa !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+ 
+.login-top a:hover {
+  color: var(--cyan) !important;
+  text-decoration: none;
+}
+ 
+/* ---------- INPUTS ---------- */
+.login-input-frame {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.8rem 0 1.6rem;
+}
+ 
+.login-input-container label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+ 
+.login-input-container input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+ 
+.login-input-container input::placeholder {
+  color: rgba(154, 163, 199, 0.55);
+}
+ 
+.login-input-container input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+ 
+.login-input-container input:focus {
+  border-color: var(--violet);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+ 
+/* ---------- PASSWORD KO'Z IKONKASI ---------- */
+.password-wrap {
+  position: relative;
+}
+ 
+.password-wrap input {
+  padding-right: 3.2rem;
+}
+ 
+/* Edge'ning o'zining ko'z belgisini yashirish */
+.password-wrap input::-ms-reveal,
+.password-wrap input::-ms-clear {
+  display: none;
+}
+ 
+/* faqat ikonka bosiladi: fon, ramka va tugma ko'rinishi yo'q */
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  display: flex;
+  line-height: 0;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+ 
+.toggle-password:hover {
+  color: var(--text);
+}
+ 
+.toggle-password:focus,
+.toggle-password:focus-visible {
+  outline: none;
+}
+ 
+.toggle-password svg {
+  width: 24px;
+  height: 24px;
+}
+ 
+.toggle-password .icon-eye-off,
+.password-wrap.is-visible .toggle-password .icon-eye {
+  display: none;
+}
+ 
+.password-wrap.is-visible .toggle-password .icon-eye-off {
+  display: block;
+}
+ 
+.password-wrap.is-visible .toggle-password {
+  color: #a78bfa;
+}
+ 
+/* brauzer avtomatik to'ldirganda oq fon chiqmasligi uchun */
+.login-input-container input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #11153a inset;
+  border-color: var(--line);
+}
+ 
+/* ---------- BUTTON ---------- */
+.login-frame .login-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+ 
+.login-frame .login-btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 16px 38px rgba(99, 102, 241, 0.55);
+}
+ 
+.login-frame .login-btn:active {
+  transform: translateY(0);
+}
+ 
+.login-frame .login-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3);
+}
+ 
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .login-frame {
+    padding: 1.8rem 1.3rem;
+    border-radius: 20px;
   }
 }
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+ 
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
+ 

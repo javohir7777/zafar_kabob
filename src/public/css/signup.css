@@ -1,191 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #060818;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef0ff;
+  --muted: #9aa3c7;
+  --violet: #8b5cf6;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(50rem 34rem at 85% 95%, rgba(139, 92, 246, 0.3), transparent 62%),
+    radial-gradient(40rem 28rem at 8% 0%, rgba(34, 211, 238, 0.14), transparent 62%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---------- CARD ---------- */
 .signup-container {
-  position: relative;
   width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  animation: gradient 15s ease infinite;
-  -webkit-animation: gradient 15s ease infinite;
-  background-size: 200% 200%;
+  max-width: 650px;
+  margin: auto; /* markazlaydi, kontent uzun bo'lsa ham tepasi kesilmaydi */
 }
 
-.signup-container a {
+.signup-container form {
+  margin: 0;
+}
+
+/* inline style="width: 650px" ni bosib o'tadi, telefonda ham sig'adi */
+.signup-frame {
+  width: 100% !important;
+  padding: 2.4rem 2.2rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- TOP ---------- */
+.signup-top {
+  margin-bottom: 1.8rem;
+}
+
+.signup-top span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 55%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.signup-top div,
+.signup-top p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* inline style="color: #6440fb" ni bosib o'tadi */
+.signup-top a {
+  color: #a78bfa !important;
+  font-weight: 600;
   text-decoration: none;
-  color: black;
+  transition: color 0.2s;
 }
 
-.signup-container .signup-frame {
-  position: relative;
-  width: 420px;
-  height: auto;
+.signup-top a:hover {
+  color: var(--cyan) !important;
+  text-decoration: none;
+}
+
+/* ---------- INPUT ROWS ---------- */
+.sign-input-frame {
   display: flex;
-  flex-direction: column;
-  border-radius: 10px;
-  background: #ffffff;
-  padding: 25px;
-}
-
-.signup-container .signup-frame .sign-input-frame {
-  position: relative;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-}
-
-.signup-container .sign-input-frame .sign-up-frame {
-  position: relative;
-  margin-top: 15px;
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.signup-container .sign-up-frame label {
-  margin-bottom: 0px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 18px;
-}
-
-.signup-container .sign-up-frame input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 55px;
-  background: #f6f5f5;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-}
-
-.signup-container .media-frame {
-  position: relative;
-  margin-top: 15px;
-  width: 100%;
-  height: 250px;
-  display: flex;
-  flex-direction: row;
   justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
 }
 
-.signup-container .media-frame .upload-img-frame {
-  position: relative;
-  width: 275px;
-  height: 93%;
-  display: flex;
-  border-radius: 15px;
+.sign-up-frame {
+  flex: 1;
+  min-width: 0;
 }
 
-.signup-container .upload-img-frame .delete-img {
-  position: absolute;
-  width: 37px;
-  height: 37px;
-  right: 5%;
-  top: 5%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #ffffff;
-  box-shadow: 0px 6px 15px rgba(64, 79, 104, 0.05);
-  border-radius: 8px;
-}
-
-.signup-container .media-frame .upload-container {
-  position: relative;
-  margin-left: 30px;
-  width: 75%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.signup-container .media-text {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
+.sign-up-frame label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 18px;
-  color: #140342;
 }
 
-.signup-container .file-box input[type="file"] {
+.sign-up-frame input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.sign-up-frame input::placeholder {
+  color: rgba(154, 163, 199, 0.55);
+}
+
+.sign-up-frame input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.sign-up-frame input:focus {
+  border-color: var(--violet);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+
+.sign-up-frame input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #11153a inset;
+  border-color: var(--line);
+}
+
+/* ---------- PASSWORD KO'Z IKONKASI ---------- */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 3.2rem;
+}
+
+.password-wrap input::-ms-reveal,
+.password-wrap input::-ms-clear {
+  display: none;
+}
+
+.toggle-password {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  display: flex;
+  line-height: 0;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover {
+  color: var(--text);
+}
+
+.toggle-password:focus,
+.toggle-password:focus-visible {
+  outline: none;
+}
+
+.toggle-password svg {
+  width: 24px;
+  height: 24px;
+}
+
+.toggle-password .icon-eye-off,
+.password-wrap.is-visible .toggle-password .icon-eye {
+  display: none;
+}
+
+.password-wrap.is-visible .toggle-password .icon-eye-off {
+  display: block;
+}
+
+.password-wrap.is-visible .toggle-password {
+  color: #a78bfa;
+}
+
+/* ---------- IMAGE UPLOAD ---------- */
+.signup-input-frame {
+  margin: 1.6rem 0;
+  padding: 1.2rem;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.media-frame {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.upload-img-frame {
+  flex-shrink: 0;
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.upload-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.media-text {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.file-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem !important; /* inline margin-top: 25px ni bosib o'tadi */
+}
+
+.file-box .upload-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+  opacity: 1;
+  font: inherit;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.file-box .file-input-label {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  flex-shrink: 0;
+  color: #c4b5fd;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.14);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.file-box .file-input-label:hover {
+  color: #fff;
+  border-color: var(--violet);
+  background: rgba(139, 92, 246, 0.3);
+}
+
+/* haqiqiy file input ko'rinmaydi, label orqali ochiladi */
+.file-box .upload-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
   padding: 0;
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+  opacity: 0;
 }
 
-.signup-container .file-box label {
-  margin-bottom: 0px;
-  width: 138px;
-  height: 55px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #6a7a99;
-  border-radius: 0px 8px 8px 0px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #ffffff;
+.thumbnail-desc {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
-.signup-container .file-box .upload-name {
-  position: relative;
-  padding: 20px;
-  width: 85%;
-  height: 55px;
-  display: flex;
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px 0px 0px 8px;
+/* ---------- BUTTON ---------- */
+.signup-frame .signup-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
 }
 
-.signup-container .thumbnail-desc {
-  margin-top: 25px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+.signup-frame .signup-btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 16px 38px rgba(99, 102, 241, 0.55);
 }
 
-/* Background animation */
-@-webkit-keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+.signup-frame .signup-btn:active {
+  transform: translateY(0);
+}
+
+.signup-frame .signup-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 575.98px) {
+  body {
+    padding: 20px 14px;
   }
-  50% {
-    background-position: 100% 50%;
+
+  .signup-frame {
+    padding: 1.8rem 1.3rem;
+    border-radius: 20px;
   }
-  100% {
-    background-position: 0% 50%;
+
+  .sign-input-frame {
+    flex-direction: column;
+  }
+
+  .media-frame {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .upload-img-frame {
+    align-self: center;
+  }
+
+  .file-box {
+    flex-wrap: wrap;
+  }
+
+  .file-box .upload-name {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .file-box .file-input-label {
+    flex: 1;
+    text-align: center;
   }
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

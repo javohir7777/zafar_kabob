@@ -1,367 +1,697 @@
-.products-container {
-  position: relative;
-  width: auto;
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #060818;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef0ff;
+  --muted: #9aa3c7;
+  --violet: #8b5cf6;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --ok: #34d399;
+  --danger: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
   height: auto;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: linear-gradient(-45deg, #110303bf, #e37813, #011c1aba, #968383);
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      50rem 34rem at 90% 100%,
+      rgba(139, 92, 246, 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 28rem at 6% 0%,
+      rgba(34, 211, 238, 0.13),
+      transparent 62%
+    ),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.products-container {
+  min-height: 100vh;
+  background: transparent;
 }
 
 .products-container a {
   text-decoration: none;
-  color: #000000;
 }
 
-.products-container .nav-item a {
-  color: #e3c08d;
+/* ---------- NAVBAR ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(6, 8, 24, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
-.products-container .nav-item a.disabled {
-  color: #898071;
+.site-header .navbar {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
 }
 
-.products-container .navigation-menu {
-  position: absolute;
-  z-index: 10000;
-  top: 1%;
-  color: #efefee;
-  font-size: 40px;
-  font-family: monospace;
-}
-
-.products-container .restaurant-menu-frame {
-  position: relative;
-  padding-bottom: 80px;
-  width: 100%;
-  height: auto;
-
+.brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 0.65rem;
+  color: var(--text) !important;
 }
 
-.products-container .restaurant-menu-frame .board {
-  position: relative;
-  margin-top: 100px;
-  width: 1320px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.brand-text {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
-.products-container .board .dishes-table {
-  position: relative;
-  width: 100%;
-  height: auto;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-container .board .dish-container {
-  position: relative;
-  margin-top: 20px;
-  width: 100%;
-  height: auto;
-
-  /* TODO: UNCOMMENT */
-  display: none;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-container .new-dish-txt {
-  font-family: "Source Serif Pro";
+.brand-text em {
   font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 25px;
-  color: #ffffff;
+  background: linear-gradient(90deg, #a78bfa, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.products-container .long-input {
+.site-header .navbar-toggler {
+  border-color: var(--line);
+  padding: 0.55rem 0.65rem;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Hamburger <-> X */
+.toggler-bars {
   position: relative;
-  margin-top: 25px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .long-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
-}
-
-.products-container .long-input input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container .long-input textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container .half-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container select:focus {
-  min-width: 100%;
-  width: auto;
-}
-
-.products-container .long-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container .dish-container .half-input-frame {
-  position: relative;
-  margin-top: 25px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-container .half-input-frame .half-input {
-  position: relative;
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .half-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
-}
-
-.products-container .half-input input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-}
-
-.products-container .media-frame {
-  position: relative;
-  margin-top: 10px;
-  width: 100%;
-  height: 250px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-container .media-frame .upload-img-box {
-  position: relative;
-  width: 19%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.products-container .upload-img-box img {
-  position: relative;
-  width: 100%;
-  height: 100%;
   display: block;
-  border-radius: 10px;
+  width: 24px;
+  height: 18px;
 }
 
-.products-container .img-frame {
-  position: relative;
+.toggler-bars span {
+  position: absolute;
+  left: 0;
   width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease,
+    top 0.3s ease;
+}
+
+.toggler-bars span:nth-child(1) {
+  top: 0;
+}
+
+.toggler-bars span:nth-child(2) {
+  top: 8px;
+}
+
+.toggler-bars span:nth-child(3) {
+  top: 16px;
+}
+
+/* ochiq holat: X */
+.navbar-toggler[aria-expanded="true"] .toggler-bars span:nth-child(1) {
+  top: 8px;
+  transform: rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .toggler-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .toggler-bars span:nth-child(3) {
+  top: 8px;
+  transform: rotate(-45deg);
+}
+
+.site-header .nav-link {
+  color: var(--muted) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+  color: var(--text) !important;
+}
+
+.site-header .nav-link.active {
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.site-header .nav-link.btn-nav {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  font-weight: 600;
+  margin-left: 0.5rem;
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.site-header .nav-link.btn-nav:hover {
+  filter: brightness(1.12);
+}
+
+/* ---------- LAYOUT ---------- */
+.restaurant-menu-frame {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 20px 4rem;
+}
+
+.board {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
 }
 
-.products-container .img-frame label {
-  margin-top: 30px;
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
+.dishes-table,
+.dish-container {
+  padding: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
 }
 
-.products-container #file {
-  opacity: 0;
-  border: none;
-  border-radius: 10px;
-  background: grey;
-  position: absolute;
-  left: 0px;
+.dishes-table {
+  overflow-x: auto;
+}
+
+/* yangi mahsulot formasi: "New Product" bosilganda ochiladi */
+.dish-container {
+  display: none;
+}
+
+.new-dish-txt {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 55%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- TABLE ---------- */
+.dishes-table .table {
   width: 100%;
-  top: 0px;
-  height: 100%;
-  cursor: pointer;
+  margin: 0 0 1.2rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
 }
 
-.products-container .operation-buttons {
-  margin-top: 20px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.products-container .spec-select {
-  position: relative;
-  padding: 0px 7px;
-  height: 27px;
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container table td,
-table th {
-  text-align: center;
+.dishes-table .table th,
+.dishes-table .table td {
+  padding: 0.9rem 1rem;
   vertical-align: middle;
+  color: var(--text);
+  border: 0;
+  border-top: 1px solid var(--line);
 }
 
-.products-container .switch {
-  position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 20px;
+.dishes-table .table thead th {
+  border-top: 0;
+  border-bottom: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.products-container .switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
+/* har bir qator alohida <tbody>, ichidagi oq fonni bosib o'tadi */
+.dishes-table .table tbody {
+  background: transparent !important;
 }
 
-.products-container .slider {
-  position: absolute;
+.dishes-table .table tbody tr {
+  transition: background 0.2s;
+}
+
+.dishes-table .table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.dishes-table .table tbody td:first-child {
+  color: var(--muted);
+}
+
+/* ---------- SELECT (status + forma) ---------- */
+.spec-select,
+.dish-container select {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--text);
+  font: inherit;
+  border: 1px solid var(--line);
+  background-color: rgba(255, 255, 255, 0.05);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa3c7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  outline: none;
   cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.spec-select option,
+.dish-container select option {
+  color: var(--text);
+  background: #11153a;
+}
+
+.spec-select {
+  padding: 0.4rem 2.1rem 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.spec-select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* tanlangan statusga qarab rang (zamonaviy brauzerlarda) */
+.spec-select:has(option[value="PAUSE"]:checked) {
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.4);
+  background-color: rgba(139, 92, 246, 0.14);
+}
+
+.spec-select:has(option[value="PROCESS"]:checked) {
+  color: var(--ok);
+  border-color: rgba(52, 211, 153, 0.4);
+  background-color: rgba(52, 211, 153, 0.1);
+}
+
+.spec-select:has(option[value="DELETE"]:checked) {
+  color: var(--danger);
+  border-color: rgba(251, 113, 133, 0.4);
+  background-color: rgba(251, 113, 133, 0.1);
+}
+
+/* ---------- BUTTONS ---------- */
+.products-container .btn {
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s,
+    background 0.2s;
+}
+
+.products-container .btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.38);
+}
+
+.products-container .btn-primary:hover,
+.products-container .btn-primary:focus,
+.products-container .btn-primary:active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(99, 102, 241, 0.55);
+  outline: none;
+}
+
+.products-container .btn-danger {
+  color: var(--danger);
+  background: rgba(251, 113, 133, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+}
+
+.products-container .btn-danger:hover,
+.products-container .btn-danger:focus,
+.products-container .btn-danger:active {
+  color: #fff;
+  background: rgba(251, 113, 133, 0.35);
+  border: 1px solid rgba(251, 113, 133, 0.6);
+  box-shadow: none;
+  outline: none;
+}
+
+#process-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- FORM ---------- */
+.long-input {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.1rem;
+}
+
+.dish-container > .long-input:first-child {
+  flex-direction: row;
+  margin-bottom: 1.4rem;
+}
+
+.half-input-frame {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.half-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dish-container label,
+.img-frame > label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.dish-container input[type="text"],
+.dish-container input[type="number"],
+.dish-container select,
+.dish-container textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.dish-container input[type="text"],
+.dish-container input[type="number"],
+.dish-container textarea {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dish-container select {
+  padding-right: 2.4rem;
+}
+
+.dish-container textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.dish-container input::placeholder,
+.dish-container textarea::placeholder {
+  color: rgba(154, 163, 199, 0.55);
+}
+
+.dish-container input[type="text"]:hover,
+.dish-container input[type="number"]:hover,
+.dish-container select:hover,
+.dish-container textarea:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dish-container input[type="text"]:focus,
+.dish-container input[type="number"]:focus,
+.dish-container select:focus,
+.dish-container textarea:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+
+/* ---------- IMAGES ---------- */
+.img-frame {
+  margin-bottom: 1.4rem;
+}
+
+.media-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.upload-img-box {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.upload-img-box:hover {
+  border-color: var(--violet);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.upload-img-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* standart "upload" ikonkasi: to'q fonda ko'rinadigan qilib, o'rtada */
+.upload-img-box img[src$="upload.svg"] {
+  padding: 30px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+}
+
+/* fayl tanlash maydoni rasm ustida ko'rinmas holda yotadi */
+.upload-img-box input[type="file"] {
+  position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.products-container .slider:before {
-  position: absolute;
-  content: "";
-  height: 14px;
-  width: 14px;
-  left: 6px;
-  bottom: 3.5px;
-  background-color: white;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+.operation-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding-top: 0.4rem;
 }
 
-.products-container input:checked + .slider {
-  background-color: #2196f3;
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991.98px) {
+  .restaurant-menu-frame {
+    padding: 1.5rem 16px 3rem;
+  }
 }
 
-.products-container input:focus + .slider {
-  box-shadow: 0 0 1px #2196f3;
+@media (max-width: 767.98px) {
+  .site-header .navbar-collapse {
+    margin-top: 0.8rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* menyu elementlari: o'z kengligida, markazda */
+  .site-header .navbar-nav {
+    align-items: center;
+  }
+
+  .site-header .nav-item {
+    width: auto;
+  }
+
+  .site-header .nav-link,
+  .site-header .nav-link.active,
+  .site-header .nav-link.btn-nav {
+    position: relative;
+    display: inline-block;
+    padding: 0.65rem 0.2rem !important;
+    margin: 0.1rem 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+    color: var(--muted) !important;
+  }
+
+  .site-header .nav-link:hover,
+  .site-header .nav-link:focus,
+  .site-header .nav-link.active {
+    color: var(--text) !important;
+    background: none;
+  }
+
+  /* pastki chiziq: chapdan o'ngga to'ladi */
+  .site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+  }
+
+  .site-header .nav-link:hover::after,
+  .site-header .nav-link:focus::after,
+  .site-header .nav-link:active::after,
+  .site-header .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  .dishes-table,
+  .dish-container {
+    padding: 1.3rem 1rem;
+    border-radius: 20px;
+  }
+
+  /* jadval: har bir mahsulot alohida karta */
+  .dishes-table .table,
+  .dishes-table .table tbody,
+  .dishes-table .table tr,
+  .dishes-table .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .dishes-table .table {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .dishes-table .table thead {
+    display: none;
+  }
+
+  .dishes-table .table tbody {
+    margin-bottom: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04) !important;
+    overflow: hidden;
+  }
+
+  .dishes-table .table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    text-align: right;
+  }
+
+  .dishes-table .table td:first-child {
+    border-top: 0;
+  }
+
+  .dishes-table .table td::before {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .dishes-table .table td:nth-child(1)::before {
+    content: "T/r";
+  }
+  .dishes-table .table td:nth-child(2)::before {
+    content: "Product Name";
+  }
+  .dishes-table .table td:nth-child(3)::before {
+    content: "Product Type";
+  }
+  .dishes-table .table td:nth-child(4)::before {
+    content: "Product Volume";
+  }
+  .dishes-table .table td:nth-child(5)::before {
+    content: "Product Price";
+  }
+  .dishes-table .table td:nth-child(6)::before {
+    content: "Left Count";
+  }
+  .dishes-table .table td:nth-child(7)::before {
+    content: "Status";
+  }
+
+  .half-input-frame {
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .upload-img-box {
+    width: calc(33.333% - 0.6rem);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .operation-buttons .btn {
+    flex: 1;
+  }
 }
 
-.products-container input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-.products-container .slider.round {
-  border-radius: 34px;
-}
-
-.products-container .slider.round:before {
-  border-radius: 50%;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
