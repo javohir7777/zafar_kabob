@@ -46,6 +46,26 @@ class ProductService {
     return result;
   }
 
+  public async getProduct(
+    memberId: Object | null,
+    id: string | string[],
+  ): Promise<Product> {
+    const productId = shapeIntoMongooseObjectId(id);
+
+    let result = await this.productModel
+      .findOne({
+        _id: productId,
+        productStatus: ProductStatus.PROCESS,
+      })
+      .exec();
+
+    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NOT_DATA_FOUND);
+
+    // TODO if authenticated user => first => view log creation
+
+    return result;
+  }
+
   /* SSR */
   public async getAllProducts(): Promise<Product[]> {
     const result = await this.productModel.find().exec();
