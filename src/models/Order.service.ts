@@ -77,7 +77,7 @@ class OrderService {
     const result = await this.orderModel
       .aggregate([
         { $match: matches },
-        { $sort: { updateAt: -1 } },
+        { $sort: { updatedAt: -1 } },
         { $skip: (inquery.page - 1) * inquery.limit },
         { $limit: inquery.limit },
         {
