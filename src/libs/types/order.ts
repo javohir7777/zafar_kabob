@@ -1,4 +1,6 @@
 import { ObjectId } from "mongoose";
+import { Product } from "./product";
+import { orderStatus } from "../enums/order.enum";
 
 export interface OrderItem {
   _id: ObjectId;
@@ -8,6 +10,10 @@ export interface OrderItem {
   productId: ObjectId;
   createdAt: Date;
   updatedAt: Date;
+
+  /** from aggregate **/
+  orderItems: OrderItem[];
+  productData: Product[];
 }
 
 export interface Order {
@@ -25,4 +31,10 @@ export interface OrderItemInput {
   itemPrice: number;
   productId: ObjectId;
   orderId?: ObjectId;
+}
+
+export interface OrderInquery {
+  page: number;
+  limit: number;
+  orderStatus: orderStatus;
 }
