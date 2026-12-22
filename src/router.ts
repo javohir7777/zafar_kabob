@@ -4,6 +4,7 @@ import memberController from "./controllers/member.controllers";
 import uploader from "./libs/utils/uploader";
 
 /** Member **/
+router.get("/member/restaurant", memberController.getRestaurant);
 router.post("/member/login", memberController.login);
 router.post("/member/signup", memberController.signup);
 router.post(
@@ -16,7 +17,6 @@ router.get(
   memberController.verifyAuth,
   memberController.getMemberDetail,
 );
-
 router.post(
   "/member/update",
   memberController.verifyAuth,
