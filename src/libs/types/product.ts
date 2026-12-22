@@ -17,6 +17,8 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViwes: number;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface ProductInquiry {
@@ -26,7 +28,6 @@ export interface ProductInquiry {
   productCollection?: ProductCollection;
   search?: string;
 }
-
 
 export interface ProductInput {
   productStatus?: ProductStatus;
