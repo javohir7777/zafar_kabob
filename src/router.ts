@@ -3,6 +3,7 @@ const router = express.Router();
 import memberController from "./controllers/member.controllers";
 import uploader from "./libs/utils/uploader";
 import productController from "./controllers/product.controllers";
+import orderController from "./controllers/order.controllers";
 
 /** Member **/
 router.get("/member/restaurant", memberController.getRestaurant);
@@ -35,5 +36,10 @@ router.get(
 );
 
 /** Order **/
+router.post(
+  "/order/create",
+  memberController.verifyAuth,
+  orderController.createOrder,
+);
 
 export default router;
