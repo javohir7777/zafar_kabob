@@ -200,49 +200,25 @@ body.home-page a {
   justify-content: center;
 }
 
+/* ---------- 3D GLOBUS ---------- */
 .sphere-animation {
-  position: relative;
   width: min(100%, 560px);
   aspect-ratio: 1 / 1;
-  animation: float 9s ease-in-out infinite;
-}
-
-.sphere-animation::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.4), transparent 68%);
-  filter: blur(40px);
-  z-index: 0;
 }
 
 .sphere {
-  position: relative;
-  z-index: 1;
+  display: block;
   width: 100%;
-  height: 100%;
-  overflow: visible;
+  height: auto;
+  cursor: grab;
+  /* yuqoriga-pastga sursa sahifa aylanadi, yon tomonga sursa globus */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.sphere path {
-  fill: url(#sphereFill);
-  stroke: url(#sphereStroke);
-  stroke-width: 1px;
-  stroke-opacity: 0.8;
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  backface-visibility: hidden;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
+.sphere:active {
+  cursor: grabbing;
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -317,11 +293,5 @@ body.home-page a {
   .site-header .nav-link:active::after,
   .site-header .nav-link.active::after {
     transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sphere-animation {
-    animation: none;
   }
 }
